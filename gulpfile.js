@@ -209,7 +209,5 @@ export const dev = compileScssDev
 export const combTask = series(comb, compileScss, compileScssMin)
 export const pugTask = compilePug
 export const cs = createStructure
-export const startWatch = watchFiles
-
-// Дефолтна задача
-export default watchFiles
+export const startWatch = series(compilePug, watchFiles)
+export default series(compilePug, watchFiles)
